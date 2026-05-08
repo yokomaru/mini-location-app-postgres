@@ -1,8 +1,17 @@
+<style>
+    /* #map ではなく [data-map-target="container"] にする */
+    [data-map-target="container"] {
+        height: 500px;
+        width: 500px;
+        background-color: #eee; /* 読み込み待ちの間にグレーで表示される */
+    }
+</style>
+
 <p style="color: green"><%= notice %></p>
 
   <div data-controller="map">
     <%= render @position %>
-    <div class="leaflet-container"data-target="map.placeholder" style="height: 500px; width: 500px;"></div>
+    <div data-map-target="container" id="map"></div>
   </div>
 <div>
   <%= link_to "Edit this position", edit_position_path(@position) %> |
@@ -10,3 +19,5 @@
 
   <%= button_to "Destroy this position", @position, method: :delete %>
 </div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=<%= ENV['GOOGLE_MAP_API_KEY'] %>&libraries=marker&loading=async" async defer></script>
