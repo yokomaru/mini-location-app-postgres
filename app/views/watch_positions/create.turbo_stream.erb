@@ -1,1 +1,14 @@
 <%= turbo_stream.prepend 'watch_positions' , @watch_position %>
+
+<%= turbo_stream.replace "all-position-map-container" do%>
+
+  <div id="all-position-map-container" data-controller="all-position-map" data-all-position-map-positions-value="<%= @watch_positions.to_json %>">
+    <div id="watch_positions">
+      <% @watch_positions.each do |watch_position| %>
+        <%= render watch_position %>
+      <% end %>
+    </div>
+    <div class="leaflet-container" data-all-position-map-target="placeholder" style="height: 500px; width: 500px;"></div>
+  </div>
+
+<% end %>

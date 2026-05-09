@@ -25,6 +25,7 @@ class WatchPositionsController < ApplicationController
 
       # respond_to do |format|
       if @watch_position.save
+        @watch_positions = WatchPosition.all
         # format.html { redirect_to @watch_position, notice: "Watch position was successfully created." }
         # format.json { render :show, status: :created, location: @watch_position }
       else

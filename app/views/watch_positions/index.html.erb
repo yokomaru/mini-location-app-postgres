@@ -16,11 +16,16 @@
 
   <p data-watch-position-target="position">位置情報はありません</p>
 
-  <div id="watch_positions">
-    <% @watch_positions.each do |watch_position| %>
-      <%= render watch_position %>
-    <% end %>
+<div id="all-position-map-container"
+     data-controller="all-position-map"
+     data-all-position-map-positions-value="<%= @watch_positions.to_json %>">    <div id="watch_positions">
+      <% @watch_positions.each do |watch_position| %>
+        <%= render watch_position %>
+      <% end %>
+    </div>
+    <div class="leaflet-container" data-all-position-map-target="placeholder" style="height: 500px; width: 500px;"></div>
   </div>
+
 
   <%= link_to "New watch position", new_watch_position_path , data: {turbo_frame: 'modal'}%>
 </div>

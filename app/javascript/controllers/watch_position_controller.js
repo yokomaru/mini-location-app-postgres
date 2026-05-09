@@ -38,6 +38,8 @@ export default class extends Controller {
     console.log(this.watchId)
     if (this.watchId) {
       navigator.geolocation.clearWatch(this.watchId)
+      delete window.currentLat;
+      delete window.currentLng;
     }
   }
 
@@ -59,8 +61,6 @@ export default class extends Controller {
       this.positionTarget.textContent = `緯度: ${latitude.toFixed(5)}, 経度: ${longitude.toFixed(5)}`
     }
 
-    // 必要に応じてRailsのバックエンドにデータを送信（Fetch APIなど）
-    // this.updateBackend(latitude, longitude)
   }
 
   error(err) {
