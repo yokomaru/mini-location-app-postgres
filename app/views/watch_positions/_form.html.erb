@@ -1,0 +1,27 @@
+<%= form_with(model: watch_position, html: {data: {action: 'turbo:submit-end->modal#close'}}) do |form| %>
+  <% if watch_position.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(watch_position.errors.count, "error") %> prohibited this watch_position from being saved:</h2>
+
+      <ul>
+        <% watch_position.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :latitude, style: "display: block" %>
+    <%= form.text_field :latitude, data: { "watch-position_target": "latitude" }%>
+  </div>
+
+  <div>
+    <%= form.label :longitude, style: "display: block" %>
+    <%= form.text_field :longitude, data: {"watch-position_target": "longitude" }%>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
