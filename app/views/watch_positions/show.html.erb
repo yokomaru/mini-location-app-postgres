@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @watch_position %>
+
+<div>
+  <%= link_to "Edit this watch position", edit_watch_position_path(@watch_position) %> |
+  <%= link_to "Back to watch positions", watch_positions_path %>
+
+  <%= button_to "Destroy this watch position", @watch_position, method: :delete %>
+</div>
