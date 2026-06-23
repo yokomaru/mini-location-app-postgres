@@ -1,0 +1,21 @@
+<% content_for :title, "New watch position" %>
+<%= turbo_frame_tag 'modal' do %>
+  <div class="modal fade" tabindex="-1" data-controller="modal watch-position">
+
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">New watch position</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <%= render "form", watch_position: @watch_position %>
+            <button data-action="click->watch-position#fetchWatchPosition">
+              位置情報取得を取得
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<% end %>

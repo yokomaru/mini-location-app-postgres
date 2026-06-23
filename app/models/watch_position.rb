@@ -1,0 +1,2 @@
+class WatchPosition < ApplicationRecord
+end

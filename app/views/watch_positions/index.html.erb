@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Watch positions" %>
+
+<h1>Watch positions</h1>
+<div data-controller="watch-position">
+  <button data-action="click->watch-position#startTracking">
+    位置情報取得を開始
+  </button>
+
+  <button data-action="click->watch-position#stopTracking">
+    位置情報取得を終了
+  </button>
+
+  <p data-watch-position-target="status">位置情報取得状況</p>
+
+  <p data-watch-position-target="position">位置情報はありません</p>
+
+<div id="all-position-map-container"
+     data-controller="all-position-map"
+     data-all-position-map-positions-value="<%= @watch_positions.to_json %>">    <div id="watch_positions">
+      <% @watch_positions.each do |watch_position| %>
+        <%= render watch_position %>
+      <% end %>
+    </div>
+    <div class="leaflet-container" data-all-position-map-target="placeholder" style="height: 500px; width: 500px;"></div>
+  </div>
+
+
+  <%= link_to "New watch position", new_watch_position_path , data: {turbo_frame: 'modal'}%>
+</div>
